@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<style>
+    .container { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 2rem; background: #f9f9f9; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    h1 { color: #333; border-bottom: 2px solid #ddd; padding-bottom: 0.5rem; }
+    .metric { margin: 1rem 0; padding: 1rem; background: #fff; border-left: 4px solid #007bff; }
+    .metric strong { color: #007bff; }
+</style>
+
+<div class="container">
+    <h1>Birthdate Bundle Test</h1>
+    <p>Testing with birthdate: <strong>{{ birthdate|date('Y-m-d') }}</strong></p>
+
+    <div class="metric">
+        <h3>Using Twig Filter: <code>|age</code></h3>
+        <p>Result: <strong>{{ birthdate|age }}</strong></p>
+    </div>
+
+    <div class="metric">
+        <h3>Using Twig Filter: <code>|zodiac</code></h3>
+        <p>Result: <strong>{{ birthdate|zodiac }}</strong></p>
+    </div>
+
+    <div class="metric">
+        <h3>Using Twig Function: <code>birthdate_info()</code></h3>
+        {% set info = birthdate_info(birthdate) %}
+        <ul>
+            <li><strong>Age:</strong> {{ info.age.years }} years, {{ info.age.months }} months</li>
+            <li><strong>Day of Week:</strong> {{ info.day_of_week }}</li>
+            <li><strong>Zodiac:</strong> {{ info.zodiac }}</li>
+            <li><strong>Is Birthday Today?</strong> {{ info.is_today ? 'YES! 🎂' : 'No' }}</li>
+            <li><strong>Days until next birthday:</strong> {{ info.days_until }}</li>
+        </ul>
+    </div>
+
+    <div class="metric">
+        <h3>Using Service directly in Controller</h3>
+        <p>Days until next: {{ days_until }}</p>
+    </div>
+</div>
+{% endblock %}
